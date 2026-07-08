@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Surprise Location Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; background-color: #f0f2f5; }
+        button { padding: 15px 30px; font-size: 18px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        #output { margin-top: 20px; font-size: 16px; color: #333; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>🎁 Click for a Surprise!</h1>
+    <p>This game requires your love to reveal the surprise. Please click below:</p>
+    
+    <!-- The Clickable Button -->
+    <button onclick="getLocation()">🚀 Open Surprise</button>
+
+    <!-- This is where the results will show on the screen -->
+    <div id="output"></div>
+
+    <script>
+        const outputDiv = document.getElementById("output");
+
+        function getLocation() {
+            // Check if the browser supports Geolocation
+            if (navigator.geolocation) {
+                outputDiv.innerHTML = "🔄 Asking browser for permission...";
+                
+                // This triggers the official "Allow" popup
+                navigator.geolocation.getCurrentPosition(showPosition, showError);
+            } else {
+                outputDiv.innerHTML = "❌ Geolocation is not supported by this browser.";
+            }
+        }
+
+        // If the user clicks ALLOW
+        function showPosition(position) {
+            let lat = position.coords.latitude;
+            let lon = position.coords.longitude;
+            outputDiv.innerHTML = `🎉 Success!<br>Latitude: ${lat}<br>Longitude: ${lon}`;
+        }
+
+        // If the user clicks DENY or an error happens
+        function showError(error) {
+            if (error.code === error.PERMISSION_DENIED) {
+                outputDiv.innerHTML = "❌ You denied the request. The code stopped.";
+            } else {
+                outputDiv.innerHTML = "❌ Location unavailable or timed out.";
+            }
+        }
+    </script>
+
+</body>
+</html>
